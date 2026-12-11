@@ -5,13 +5,13 @@
 	<parent>
 		<groupId>org.scijava</groupId>
 		<artifactId>pom-scijava</artifactId>
-		<version>43.0.0</version>
+		<version>45.1.0</version>
 		<relativePath />
 	</parent>
 
 	<groupId>org.janelia.saalfeldlab</groupId>
 	<artifactId>n5-aws-s3</artifactId>
-	<version>5.1.1-SNAPSHOT</version>
+	<version>5.1.2-alpha-SNAPSHOT</version>
 
 	<name>N5 AWS S3</name>
 	<description>N5 library implementation using Amazon Web Services S3 backend.</description>
@@ -121,7 +121,9 @@
 
 		<!-- NB: Deploy releases to the SciJava Maven repository. -->
 		<releaseProfiles>sign,deploy-to-scijava</releaseProfiles>
-		<n5.version>4.0.0-alpha-10</n5.version>
+
+		<n5.version>4.0.4-alpha</n5.version>
+		<n5-factory-spi.version>0.1.0-alpha</n5-factory-spi.version>
 
 		<jaxb-api.version>2.2.2</jaxb-api.version>
 	</properties>
@@ -130,6 +132,11 @@
 		<dependency>
 			<groupId>org.janelia.saalfeldlab</groupId>
 			<artifactId>n5</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.janelia.saalfeldlab</groupId>
+			<artifactId>n5-factory-spi</artifactId>
+			<version>${n5-factory-spi.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>software.amazon.awssdk</groupId>
@@ -183,6 +190,7 @@
 					<excludes>
 						<exclude>org.janelia.saalfeldlab.n5.s3.backend.*.java</exclude>
 						<exclude>org.janelia.saalfeldlab.n5.s3.N5AmazonS3Tests.java</exclude>
+						<exclude>org.janelia.saalfeldlab.n5.s3.AmazonS3HierarchyCacheContractTest.java</exclude>
 					</excludes>
 				</configuration>
 			</plugin>

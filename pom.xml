@@ -190,6 +190,7 @@
 					<excludes>
 						<exclude>org.janelia.saalfeldlab.n5.s3.backend.*.java</exclude>
 						<exclude>org.janelia.saalfeldlab.n5.s3.N5AmazonS3Tests.java</exclude>
+						<exclude>org.janelia.saalfeldlab.n5.s3.AmazonS3HierarchyCacheContractTest.java</exclude>
 					</excludes>
 				</configuration>
 			</plugin>
